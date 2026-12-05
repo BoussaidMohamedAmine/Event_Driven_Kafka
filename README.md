@@ -91,14 +91,3 @@ docker exec -it broker kafka-console-consumer --bootstrap-server broker:9092 --t
 docker exec -it broker kafka-console-consumer --bootstrap-server broker:9092 --topic R4 \
   --property print.key=true --value-deserializer org.apache.kafka.common.serialization.LongDeserializer
 ```
-
-## Dépannage
-
-| Problème | Solution |
-|---|---|
-| `The input line is too long` (Windows) | Déplacer Kafka dans `C:\kafka`. |
-| `zookeeper-server-start.bat` introuvable | Kafka 4.x : prendre une version 3.x. |
-| Port 9092 / 2181 occupé | Un autre Kafka tourne (local ou Docker) : en arrêter un. |
-| `Failed to change permissions ... kafka-streams` | Sans gravité sous Windows. |
-| `UNKNOWN_TOPIC_OR_PARTITION` / `LEADER_NOT_AVAILABLE` au démarrage | Normal : création automatique des topics. |
-| `/analytics` renvoie `{}` | Une nouvelle fenêtre de 5 s vient de commencer. |
