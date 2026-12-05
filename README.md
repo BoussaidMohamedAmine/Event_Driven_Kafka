@@ -69,6 +69,16 @@ mvn spring-boot:run
 | <http://localhost:8080/analytics> | Flux SSE : `data:{"P1":3,"P2":2}` chaque seconde |
 | <http://localhost:8080/> | Graphique temps réel des visites P1 / P2 |
 
+### Résultats
+
+**Graphique temps réel** (`http://localhost:8080/`) : nombre de visites de P1 (vert) et P2 (rouge) sur la fenêtre de 5 s en cours.
+
+![Graphique temps réel des visites P1 et P2](docs/images/dashboard.png)
+
+**Flux SSE brut** (`http://localhost:8080/analytics`) : une ligne par seconde ; `{}` marque le début d'une nouvelle fenêtre de 5 s.
+
+![Flux Server-Sent Events de /analytics](docs/images/analytics-sse.png)
+
 Vérifier les topics :
 
 ```bash
