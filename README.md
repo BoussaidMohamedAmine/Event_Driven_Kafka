@@ -60,8 +60,11 @@ Kafka doit tourner (étape 1 ou 2), puis :
 
 ```bash
 cd kafka-spring-cloud-stream
-mvn spring-boot:run
+.\mvnw.cmd spring-boot:run     # Windows
+./mvnw spring-boot:run         # Linux / macOS
 ```
+
+Le Maven Wrapper (`mvnw`) télécharge Maven automatiquement au premier lancement : pas besoin de l'installer.
 
 | URL | Résultat |
 |---|---|
