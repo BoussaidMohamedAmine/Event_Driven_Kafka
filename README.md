@@ -56,6 +56,10 @@ docker exec -it broker kafka-console-producer --bootstrap-server broker:9092 --t
 docker compose down
 ```
 
+Test : chaque ligne tapée dans le producer (à gauche) est reçue par le consumer (à droite).
+
+![Test du producer et du consumer console avec Docker](docs/images/kafka-console-docker.png)
+
 ## 3. Lancer l'application
 
 Kafka doit tourner (étape 1 ou 2), puis :
