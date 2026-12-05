@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/smoothie@1.36.1/smoothie.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #f4f6f8; margin: 24px; }
+        h1 { font-size: 20px; }
+        #legend span { display: inline-block; margin-right: 16px; font-weight: bold; }
+        #values { margin-top: 12px; font-family: monospace; }
+    </style>
+</head>
+<body>
+<h1>Nombre de visites par page (fenêtre de 5 s) — temps réel</h1>
+<div id="legend"></div>
+<canvas id="chart2" width="900" height="350"></canvas>
+<div id="values"></div>
+
+<script>
+    const pages = ["P1", "P2"];
+    const colors = [
+        { stroke: 'rgba(0, 255, 0, 1)',   fill: 'rgba(0, 255, 0, 0.2)' },
+        { stroke: 'rgba(255, 99, 71, 1)', fill: 'rgba(255, 99, 71, 0.2)' }
+    ];
+    const series = {};
+    const chart = new SmoothieChart({ tooltip: true, minValue: 0 });
+    chart.streamTo(document.getElementById("chart2"), 500);
+
+    const legend = document.getElementById("legend");
+    pages.forEach((p, i) => {
+        series[p] = new TimeSeries();
+        chart.addTimeSeries(series[p], { strokeStyle: colors[i].stroke, fillStyle: colors[i].fill, lineWidth: 3 });
+        legend.innerHTML += `<span style="color:${colors[i].stroke}">■ ${p}</span>`;
+    });
+
+    // Server-Sent Events : le backend pousse {"P1": n, "P2": m} chaque seconde
+    const eventSource = new EventSource("/analytics");
+    eventSource.addEventListener("message", (event) => {
+        const data = JSON.parse(event.data);
+        const now = Date.now();
+        pages.forEach(p => series[p].append(now, data[p] || 0));
+        document.getElementById("values").textContent = JSON.stringify(data);
+    });
+</script>
+</body>
+</html>
