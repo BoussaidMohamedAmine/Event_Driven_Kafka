@@ -1,5 +1,7 @@
 # Event Driven Architecture — Kafka & Spring Cloud Stream
 
+![Graphique temps réel des visites P1 et P2](docs/images/dashboard.png)
+
 Application événementielle avec **Kafka** et **Spring Cloud Stream** : un producer REST, un consumer, un supplier, un traitement temps réel **Kafka Streams** et une page web qui affiche les résultats en direct.
 
 ## Architecture
@@ -74,9 +76,7 @@ Le Maven Wrapper (`mvnw`) télécharge Maven automatiquement au premier lancemen
 
 ### Résultats
 
-**Graphique temps réel** (`http://localhost:8080/`) : nombre de visites de P1 (vert) et P2 (rouge) sur la fenêtre de 5 s en cours.
-
-![Graphique temps réel des visites P1 et P2](docs/images/dashboard.png)
+Le graphique en haut de cette page (`http://localhost:8080/`) montre le nombre de visites de P1 (vert) et P2 (rouge) sur la fenêtre de 5 s en cours.
 
 **Flux SSE brut** (`http://localhost:8080/analytics`) : une ligne par seconde ; `{}` marque le début d'une nouvelle fenêtre de 5 s.
 
