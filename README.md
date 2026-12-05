@@ -80,6 +80,14 @@ Le Maven Wrapper (`mvnw`) télécharge Maven automatiquement au premier lancemen
 
 ### Résultats
 
+**Producer REST** (`http://localhost:8080/publish/R1/P1`) : l'événement publié dans `R1` est renvoyé en JSON.
+
+![Réponse de /publish/R1/P1](docs/images/publish-rest.png)
+
+**Consumer** : chaque événement reçu sur `R1` est affiché dans la console de l'application.
+
+![Événements affichés par le consumer](docs/images/consumer-console.png)
+
 Le graphique en haut de cette page (`http://localhost:8080/`) montre le nombre de visites de P1 (vert) et P2 (rouge) sur la fenêtre de 5 s en cours.
 
 **Flux SSE brut** (`http://localhost:8080/analytics`) : une ligne par seconde ; `{}` marque le début d'une nouvelle fenêtre de 5 s.
